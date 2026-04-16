@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>London Barber Company — Sharp. Clean. Est. 2014. Dudley, MA.</title>
+  <meta name="description" content="London Barber Company — premium haircuts, hot towel shaves, and beard trims in Dudley, MA. Walk-ins welcome. Est. 2014. Book online or call (508) 461-6878." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+
+  <!-- GOOGLE_ANALYTICS_TAG -->
+
+  <style>
+    /* ============================================================
+       RESET & DESIGN TOKENS
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Core palette — classic barbershop navy */
+      --black:        #090C14;
+      --dark:         #0F1420;
+      --dark-mid:     #181E2C;
+      --dark-raised:  #212840;
+
+      /* Classic gold accent */
+      --gold:         #C4922A;
+      --gold-dark:    #A5761C;
+      --gold-light:   #D4A840;
+
+      /* Light */
+      --white:        #FFFFFF;
+      --off-white:    #F5F1EC;
+      --warm-gray:    #E8E2D9;
+      --warm-gray2:   #D0C8BC;
+
+      /* Text */
+      --text-dark:    #0A0A0A;
+      --text-mid:     #3C3C3C;
+      --text-light:   #767676;
+      --text-on-dark: rgba(255,255,255,0.82);
+      --text-on-dark-muted: rgba(255,255,255,0.45);
+
+      /* Typography */
+      --font-display: 'Bebas Neue', 'Arial Black', sans-serif;
+      --font-serif:   'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+
+      /* Layout */
+      --max-w:   1280px;
+      --pad-x:   clamp(20px, 5vw, 72px);
+      --pad-y:   clamp(64px, 8vw, 112px);
+      --ease:    cubic-bezier(0.16, 1, 0.3, 1);
+      --t:       260ms ease;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--off-white);
+      color: var(--text-dark);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+    ul  { list-style: none; }
+
+    /* ============================================================
+       SCISSORS CURSOR
+    ============================================================ */
+    * {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='5' cy='6' r='3.5' fill='none' stroke='%23C4922A' stroke-width='1.8'/%3E%3Ccircle cx='5' cy='20' r='3.5' fill='none' stroke='%23C4922A' stroke-width='1.8'/%3E%3Cline x1='8.5' y1='7.5' x2='24' y2='21' stroke='%23C4922A' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='8.5' y1='18.5' x2='24' y2='5' stroke='%23C4922A' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='13' r='2' fill='%230A0A0A'/%3E%3C/svg%3E") 16 13, auto;
+    }
+    a, button, [role="button"], input, select, textarea, label {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='5' cy='6' r='3.5' fill='none' stroke='%230A0A0A' stroke-width='1.8'/%3E%3Ccircle cx='5' cy='20' r='3.5' fill='none' stroke='%230A0A0A' stroke-width='1.8'/%3E%3Cline x1='8.5' y1='7.5' x2='24' y2='21' stroke='%230A0A0A' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='8.5' y1='18.5' x2='24' y2='5' stroke='%230A0A0A' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='13' r='2' fill='%23C4922A'/%3E%3C/svg%3E") 16 13, pointer;
+    }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.65rem; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 16px;
+    }
+    .eyebrow--white { color: rgba(255,255,255,0.5); }
+    .eyebrow--dark  { color: var(--text-light); }
+
+    /* Bebas Neue display headings */
+    .h-display {
+      font-family: var(--font-display);
+      letter-spacing: 0.02em; line-height: 0.92;
+    }
+    .h-xl   { font-size: clamp(5rem,  12vw, 12rem); }
+    .h-lg   { font-size: clamp(3rem,   7vw,  7rem); }
+    .h-md   { font-size: clamp(2rem,   4vw,  4rem); }
+
+    /* Playfair italic accent lines */
+    .h-serif {
+      font-family: var(--font-serif);
+      font-style: italic; font-weight: 400;
+    }
+
+    .divider        { width: 48px; height: 2px; background: var(--gold);   margin: 20px 0; }
+    .divider--white { background: rgba(255,255,255,0.25); }
+    .divider--dark  { background: var(--dark-raised); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-body); font-weight: 600;
+      font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 16px 32px; border: none; transition: all var(--t);
+      position: relative; overflow: hidden;
+    }
+    .btn-red   { background: var(--gold);   color: var(--white); }
+    .btn-red:hover { background: var(--gold-dark); }
+    .btn-black { background: var(--black); color: var(--white); }
+    .btn-black:hover { background: var(--dark-raised); }
+    .btn-white { background: var(--white); color: var(--black); }
+    .btn-white:hover { background: var(--off-white); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+    .btn-outline-dark {
+      background: transparent; color: var(--black);
+      border: 1px solid rgba(0,0,0,0.25);
+    }
+    .btn-outline-dark:hover { border-color: var(--black); background: rgba(0,0,0,0.05); }
+
+    /* ---- Reveal animations ---- */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-l {
+      opacity: 0; transform: translateX(-28px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal-l.visible { opacity: 1; transform: none; }
+    .reveal-r {
+      opacity: 0; transform: translateX(28px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal-r.visible { opacity: 1; transform: none; }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background var(--t), box-shadow var(--t);
+    }
+    #nav.scrolled {
+      background: var(--black);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.07);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px var(--pad-x);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .nav-logo img { height: 44px; width: auto; }
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.25rem; letter-spacing: 0.06em;
+      color: var(--white); line-height: 1.1;
+    }
+    .nav-logo-sub {
+      font-family: var(--font-body);
+      font-size: 0.5rem; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-top: 3px;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); transition: color var(--t);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-book {
+      background: var(--gold) !important;
+      color: var(--white) !important;
+      padding: 10px 22px; letter-spacing: 0.12em !important;
+      font-weight: 600 !important;
+      transition: background var(--t) !important;
+    }
+    .nav-book:hover { background: var(--gold-dark) !important; }
+
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--white); transition: transform 260ms ease, opacity 260ms ease;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-drawer {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--black); padding: 20px var(--pad-x) 28px;
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+    .nav-drawer.open { opacity: 1; transform: none; }
+    .nav-drawer a {
+      display: block; padding: 12px 0;
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color var(--t);
+    }
+    .nav-drawer a:hover { color: var(--white); }
+    .nav-drawer .btn-red { margin-top: 18px; width: 100%; justify-content: center; }
+
+    @media (max-width: 860px) {
+      .nav-links     { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-drawer    { display: block; }
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: flex-end;
+      overflow: hidden; background: var(--black);
+    }
+    #heroVideo {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        160deg,
+        rgba(5,5,5,0.88) 0%,
+        rgba(5,5,5,0.45) 50%,
+        rgba(5,5,5,0.92) 100%
+      );
+    }
+    /* Barber-pole stripe — right edge, decorative */
+    .hero-pole {
+      position: absolute; top: 0; right: clamp(40px,6vw,90px); bottom: 0; z-index: 2;
+      width: 5px;
+      background: repeating-linear-gradient(
+        180deg,
+        #C41E3A 0px,  #C41E3A 18px,
+        #ffffff 18px, #ffffff 36px,
+        #1A3060 36px, #1A3060 54px
+      );
+      opacity: 0.22;
+    }
+    /* Gold rule on left */
+    .hero-rule {
+      position: absolute; top: 0; left: var(--pad-x); bottom: 0; z-index: 2;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(196,146,42,0.5) 25%, rgba(196,146,42,0.5) 75%, transparent);
+    }
+
+    .hero-body {
+      position: relative; z-index: 3; width: 100%;
+      padding: 0 var(--pad-x) clamp(60px, 8vw, 100px);
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .hero-text { max-width: 720px; }
+    .hero-eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px; display: block;
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(5.5rem, 14vw, 14rem);
+      line-height: 0.86; letter-spacing: 0.01em;
+      color: var(--white);
+    }
+    .hero-headline .accent { color: var(--gold); }
+    .hero-sub {
+      margin-top: 28px; font-size: 1rem;
+      color: rgba(255,255,255,0.58); max-width: 46ch; line-height: 1.8;
+    }
+    .hero-ctas { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+
+    .hero-aside {
+      display: flex; flex-direction: column; align-items: flex-end;
+      gap: 6px; padding-bottom: 8px; text-align: right;
+    }
+    .hero-rating-num {
+      font-family: var(--font-display);
+      font-size: 3.5rem; letter-spacing: 0.02em;
+      color: var(--white); line-height: 1;
+    }
+    .hero-rating-stars { color: var(--gold); font-size: 0.72rem; letter-spacing: 3px; }
+    .hero-rating-label { font-size: 0.62rem; color: rgba(255,255,255,0.38); letter-spacing: 0.12em; text-transform: uppercase; }
+    .hero-divider-sm { width: 36px; height: 1px; background: rgba(255,255,255,0.1); }
+    .hero-walkin { font-size: 0.6rem; color: rgba(255,255,255,0.3); letter-spacing: 0.18em; text-transform: uppercase; }
+
+    /* ============================================================
+       TRUST BAR
+    ============================================================ */
+    #trust-bar {
+      background: var(--dark);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .trust-inner {
+      display: flex; align-items: stretch; justify-content: center;
+      max-width: var(--max-w); margin: 0 auto; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 20px 32px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.6);
+      transition: background var(--t);
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-item:hover { background: rgba(255,255,255,0.03); }
+    .trust-item i { color: var(--gold); font-size: 0.88rem; flex-shrink: 0; }
+    .trust-item span { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    #services {
+      padding: var(--pad-y) var(--pad-x);
+      background: var(--dark);
+    }
+    .services-wrap { max-width: var(--max-w); margin: 0 auto; }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 56px; gap: 32px; flex-wrap: wrap;
+    }
+    .section-header-note { max-width: 36ch; font-size: 0.95rem; color: rgba(255,255,255,0.45); line-height: 1.8; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px; background: rgba(255,255,255,0.06);
+    }
+    .service-card {
+      background: var(--dark-mid); padding: 36px 28px;
+      position: relative; overflow: hidden;
+      transition: background var(--t);
+    }
+    .service-card::after {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; background: transparent; transition: background var(--t);
+    }
+    .service-card:hover { background: var(--dark-raised); }
+    .service-card:hover::after { background: var(--gold); }
+    .service-number {
+      font-family: var(--font-display);
+      font-size: 3.5rem; line-height: 1; letter-spacing: 0.02em;
+      color: rgba(255,255,255,0.06); margin-bottom: 16px;
+      transition: color var(--t);
+    }
+    .service-card:hover .service-number { color: rgba(196,146,42,0.18); }
+    .service-card h3 {
+      font-family: var(--font-body); font-size: 1.05rem; font-weight: 700;
+      letter-spacing: 0.02em; color: var(--white); margin-bottom: 10px;
+    }
+    .service-card p {
+      font-size: 0.84rem; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 20px;
+    }
+    .service-price {
+      font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+    }
+    .services-note {
+      margin-top: 16px; font-size: 0.73rem; color: rgba(255,255,255,0.28); letter-spacing: 0.06em;
+    }
+
+    /* ============================================================
+       PROCESS  (new section — CRO skill: reduce booking friction)
+    ============================================================ */
+    #process {
+      background: var(--black);
+      padding: var(--pad-y) var(--pad-x);
+    }
+    .process-wrap { max-width: var(--max-w); margin: 0 auto; }
+    .process-header { margin-bottom: 56px; }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; background: rgba(255,255,255,0.06);
+    }
+    .process-step {
+      background: var(--dark-mid); padding: 44px 32px;
+      position: relative; overflow: hidden;
+      transition: background var(--t);
+    }
+    .process-step:hover { background: var(--dark-raised); }
+    .process-step-num {
+      font-family: var(--font-display);
+      font-size: 6rem; line-height: 1; letter-spacing: 0.02em;
+      color: rgba(196,146,42,0.12); margin-bottom: 20px;
+    }
+    .process-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem; letter-spacing: 0.04em;
+      color: var(--white); margin-bottom: 14px;
+    }
+    .process-step p {
+      font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.75;
+    }
+    .process-step-icon {
+      position: absolute; bottom: 24px; right: 28px;
+      font-size: 1rem; color: var(--gold); opacity: 0.6;
+    }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about {
+      background: var(--dark);
+      padding: var(--pad-y) var(--pad-x);
+    }
+    .about-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .about-text p {
+      font-size: 0.96rem; line-height: 1.85;
+      color: rgba(255,255,255,0.6); margin-top: 18px;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 44px;
+    }
+    .stat-block { border-left: 2px solid var(--gold); padding-left: 16px; }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 3rem; letter-spacing: 0.02em;
+      color: var(--white); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.63rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3); margin-top: 6px;
+    }
+
+    .about-visual { position: relative; }
+    .about-photo-wrap { width: 100%; aspect-ratio: 3/4; overflow: hidden; }
+    .about-photo {
+      width: 100%; height: 100%; object-fit: cover; object-position: top;
+      filter: grayscale(20%) contrast(1.05);
+    }
+    .about-photo-placeholder {
+      width: 100%; height: 100%;
+      background: var(--dark-raised);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; color: rgba(255,255,255,0.04);
+    }
+    .about-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 110px; height: 110px;
+      background: var(--gold);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 2;
+    }
+    .about-badge-year {
+      font-family: var(--font-display);
+      font-size: 2rem; letter-spacing: 0.04em;
+      color: var(--white); line-height: 1;
+    }
+    .about-badge-sub {
+      font-size: 0.5rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); margin-top: 3px;
+    }
+
+    /* ============================================================
+       TEAM
+    ============================================================ */
+    #team {
+      padding: var(--pad-y) var(--pad-x);
+      background: var(--black);
+    }
+    .team-wrap { max-width: var(--max-w); margin: 0 auto; }
+    .team-header { margin-bottom: 56px; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px; background: rgba(255,255,255,0.05);
+    }
+    .team-card { background: var(--dark-mid); overflow: hidden; }
+    .team-photo-wrap { width: 100%; aspect-ratio: 2/3; overflow: hidden; }
+    .team-photo {
+      width: 100%; height: 100%; object-fit: cover; object-position: top;
+      filter: grayscale(15%);
+      transition: transform 0.55s var(--ease);
+    }
+    .team-card:hover .team-photo { transform: scale(1.04); }
+    .team-photo-placeholder {
+      width: 100%; height: 100%;
+      background: var(--dark-raised);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; color: rgba(255,255,255,0.06);
+    }
+    .team-info { padding: 22px 22px 28px; }
+    .team-info h3 {
+      font-family: var(--font-body); font-size: 1.05rem; font-weight: 700;
+      letter-spacing: 0.02em; color: var(--white);
+    }
+    .team-role {
+      font-size: 0.6rem; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--gold); margin-top: 4px; display: block;
+    }
+    .team-bio {
+      font-size: 0.83rem; color: rgba(255,255,255,0.45); line-height: 1.7; margin-top: 12px;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #testimonials {
+      background: var(--black);
+      padding: var(--pad-y) var(--pad-x);
+    }
+    .testimonials-wrap { max-width: var(--max-w); margin: 0 auto; }
+    .testimonials-header { margin-bottom: 52px; }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; background: rgba(255,255,255,0.06);
+    }
+    .t-card { background: var(--dark-mid); padding: 36px 28px; }
+    .t-open-quote {
+      font-family: var(--font-display);
+      font-size: 4rem; letter-spacing: 0.02em;
+      color: var(--gold); opacity: 0.3; line-height: 0.7;
+      display: block; margin-bottom: 16px;
+    }
+    .t-card p {
+      font-size: 0.93rem; color: rgba(255,255,255,0.75);
+      line-height: 1.8; font-style: italic;
+      font-family: var(--font-serif);
+    }
+    .t-author { margin-top: 24px; display: flex; align-items: center; gap: 12px; }
+    .t-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--dark-raised); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+    .t-name  { font-size: 0.76rem; font-weight: 600; color: var(--white); }
+    .t-stars { color: var(--gold); font-size: 0.6rem; letter-spacing: 3px; margin-top: 3px; }
+    .testimonials-footer {
+      margin-top: 44px; text-align: center;
+      font-size: 0.7rem; color: rgba(255,255,255,0.28); letter-spacing: 0.12em; text-transform: uppercase;
+    }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    #gallery {
+      padding: var(--pad-y) var(--pad-x);
+      background: var(--dark);
+    }
+    .gallery-wrap { max-width: var(--max-w); margin: 0 auto; }
+    .gallery-header { margin-bottom: 40px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 220px;
+      gap: 3px;
+    }
+    .gallery-item { overflow: hidden; position: relative; background: var(--dark-raised); }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.55s var(--ease);
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      color: rgba(255,255,255,0.12);
+    }
+    .gallery-placeholder i { font-size: 1.5rem; }
+    .gallery-placeholder span { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; }
+    .gallery-footer {
+      margin-top: 18px; text-align: center;
+      font-size: 0.72rem; color: rgba(255,255,255,0.22); letter-spacing: 0.1em;
+    }
+
+    /* ============================================================
+       BOOK CTA
+    ============================================================ */
+    #book-cta {
+      background: var(--gold);
+      padding: var(--pad-y) var(--pad-x);
+    }
+    .book-cta-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 48px; flex-wrap: wrap;
+    }
+    .book-cta-text .eyebrow { color: rgba(255,255,255,0.55); }
+    .book-cta-text .h-display { color: var(--white); }
+    .book-cta-text p { font-size: 1rem; color: rgba(255,255,255,0.65); margin-top: 12px; max-width: 40ch; line-height: 1.75; }
+    .book-cta-actions { display: flex; flex-direction: column; gap: 12px; }
+    .btn-cta-primary {
+      background: var(--white); color: var(--gold) !important;
+      font-size: 0.9rem; padding: 18px 44px;
+      font-weight: 700 !important; white-space: nowrap;
+    }
+    .btn-cta-primary:hover { background: var(--off-white); }
+    .btn-cta-secondary {
+      background: transparent; color: rgba(255,255,255,0.75) !important;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-size: 0.76rem; padding: 12px 28px;
+    }
+    .btn-cta-secondary:hover { border-color: var(--white); color: var(--white) !important; }
+
+    /* ============================================================
+       CONTACT & HOURS
+    ============================================================ */
+    #contact {
+      background: var(--black);
+      padding: var(--pad-y) var(--pad-x);
+    }
+    .contact-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 56px;
+    }
+    .contact-col h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem; letter-spacing: 0.06em;
+      color: var(--white); margin-bottom: 24px;
+    }
+    .contact-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+    .contact-item i { color: var(--gold); font-size: 0.82rem; margin-top: 4px; flex-shrink: 0; }
+    .contact-item a, .contact-item span {
+      font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.6;
+      transition: color var(--t);
+    }
+    .contact-item a:hover { color: var(--gold); }
+
+    .hours-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.83rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day     { color: rgba(255,255,255,0.4); }
+    .hours-time    { color: rgba(255,255,255,0.78); font-weight: 500; }
+    .hours-closed  { color: rgba(255,255,255,0.18); }
+    .hours-row.today .hours-day  { color: var(--gold); font-weight: 600; }
+    .hours-row.today .hours-time { color: var(--gold); }
+
+    .map-embed {
+      width: 100%; height: 200px; border: none; display: block;
+      margin-top: 24px;
+      filter: grayscale(60%) contrast(1.1) brightness(0.75);
+    }
+    .contact-book-box {
+      background: var(--dark-mid); padding: 28px;
+    }
+    .contact-book-box p {
+      font-size: 0.86rem; color: rgba(255,255,255,0.48); line-height: 1.75; margin-bottom: 20px;
+    }
+    .payment-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+    }
+    .payment-row span {
+      font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.05);
+      padding: 5px 10px;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #footer {
+      background: var(--dark); border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 36px var(--pad-x) 28px;
+    }
+    .footer-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px; margin-bottom: 24px;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem; letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-logo em { font-style: normal; color: var(--gold); }
+    .footer-sub { font-size: 0.58rem; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.18); margin-top: 4px; }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a {
+      font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.25); transition: color var(--t);
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.65); }
+    .footer-social { display: flex; gap: 8px; }
+    .social-btn {
+      width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.28); transition: border-color var(--t), color var(--t);
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-copy {
+      max-width: var(--max-w); margin: 0 auto;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.66rem; color: rgba(255,255,255,0.16); text-align: center;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .services-grid     { grid-template-columns: repeat(2, 1fr); }
+      .team-grid         { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid      { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .about-inner   { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual  { display: none; }
+      .contact-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .gallery-grid  { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+      .gallery-item:first-child { grid-column: span 2; }
+      .process-grid  { grid-template-columns: 1fr; gap: 2px; }
+    }
+    @media (max-width: 640px) {
+      .hero-headline { font-size: clamp(4rem, 18vw, 6rem); }
+      .hero-aside    { display: none; }
+      .hero-ctas     { flex-direction: column; }
+      .hero-ctas .btn { justify-content: center; }
+      .services-grid     { grid-template-columns: 1fr; }
+      .team-grid         { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-inner     { grid-template-columns: 1fr; }
+      .book-cta-inner    { flex-direction: column; align-items: flex-start; }
+      .trust-item        { padding: 14px 18px; }
+      .footer-inner      { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 420px) {
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header id="nav" role="banner">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="London Barber Company home">
+        <!-- Save your logo as logo.png in this folder -->
+        <img src="logo.png" alt="London Barber Company" loading="eager"
+             onerror="this.style.display='none'" />
+        <div class="nav-logo-text">
+          London Barber Co.
+          <span class="nav-logo-sub">Est. 2014 &mdash; Dudley, MA</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#about">Our Story</a>
+        <a href="#team">The Team</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <!-- ==================== -->
+        <!-- SQUARE BOOKING URL  -->
+        <!-- Replace href with your Square Appointments link -->
+        <!-- ==================== -->
+        <a href="https://www.londonbarbercompany.com/" target="_blank" rel="noopener" class="nav-book">Book Now</a>
+      </nav>
+
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="nav-drawer" id="navDrawer" aria-hidden="true">
+      <a href="#services"  onclick="closeDrawer()">Services</a>
+      <a href="#about"     onclick="closeDrawer()">Our Story</a>
+      <a href="#team"      onclick="closeDrawer()">The Team</a>
+      <a href="#gallery"   onclick="closeDrawer()">Gallery</a>
+      <a href="#contact"   onclick="closeDrawer()">Contact</a>
+      <a href="https://www.londonbarbercompany.com/" target="_blank" rel="noopener"
+         class="btn btn-red" onclick="closeDrawer()">Book Now</a>
+    </nav>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero" aria-label="Hero">
+    <!--
+      Video loops continuously.
+      To change to "play once then hold on last frame", remove the `loop` attribute
+      and add this JS: vid.addEventListener('ended', () => vid.pause());
+    -->
+    <video id="heroVideo" autoplay muted playsinline loop preload="auto" aria-hidden="true">
+      <source src="hero-video.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-rule"   aria-hidden="true"></div>
+    <div class="hero-pole"   aria-hidden="true"></div>
+
+    <div class="hero-body">
+      <div class="hero-text">
+        <span class="hero-eyebrow">Dudley, MA &mdash; Est. 2014</span>
+        <h1 class="hero-headline">
+          SHARP.<br /><span class="accent">CLEAN.</span><br />DONE.
+        </h1>
+        <p class="hero-sub">
+          Walk in looking good. Walk out looking sharp. London Barber Company has been Dudley&rsquo;s go-to cut for over a decade &mdash; premium haircuts, hot towel shaves, and straight razor service from barbers who take it seriously.
+        </p>
+        <div class="hero-ctas">
+          <!-- SQUARE BOOKING URL — update href -->
+          <a href="https://www.londonbarbercompany.com/" target="_blank" rel="noopener" class="btn btn-red">
+            <i class="fa-regular fa-calendar-check"></i> Reserve Your Chair
+          </a>
+          <a href="#services" class="btn btn-outline">
+            See Services <i class="fa-solid fa-arrow-down"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-aside">
+        <div class="hero-rating-num">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="hero-rating-label" style="margin-top:8px">[Rating &amp; Review Count TBD]</div>
+        <div class="hero-divider-sm"></div>
+        <div class="hero-walkin">Walk-ins Welcome</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TRUST BAR ===================== -->
+  <div id="trust-bar">
+    <div class="trust-inner">
+      <div class="trust-item reveal">
+        <i class="fa-solid fa-scissors"></i>
+        <span>Est. 2014</span>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:50ms">
+        <i class="fa-solid fa-star"></i>
+        <span>[Rating] Stars &middot; [#] Reviews</span>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:100ms">
+        <i class="fa-solid fa-door-open"></i>
+        <span>Walk-ins Welcome</span>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:150ms">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>185 W Main St, Dudley MA</span>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:200ms">
+        <i class="fa-solid fa-credit-card"></i>
+        <span>Apple Pay &middot; Card &middot; Cash</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section id="services" aria-label="Services and Pricing">
+    <div class="services-wrap">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">The Menu</span>
+          <h2 class="h-display h-lg reveal" style="color:var(--white)">EVERY CUT.<br />EVERY TIME.</h2>
+          <div class="divider"></div>
+        </div>
+        <p class="section-header-note reveal" style="transition-delay:80ms">
+          Classic technique. Modern precision. Whether it is a fresh fade or a full hot towel shave, you get sharp results on every single visit.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-number">01</div>
+          <h3>[Service Name]</h3>
+          <p>[Short description of this service — to be provided at our meeting.]</p>
+          <span class="service-price">$[Price]</span>
+        </div>
+        <div class="service-card reveal" style="transition-delay:60ms">
+          <div class="service-number">02</div>
+          <h3>[Service Name]</h3>
+          <p>[Short description of this service — to be provided at our meeting.]</p>
+          <span class="service-price">$[Price]</span>
+        </div>
+        <div class="service-card reveal" style="transition-delay:120ms">
+          <div class="service-number">03</div>
+          <h3>[Service Name]</h3>
+          <p>[Short description of this service — to be provided at our meeting.]</p>
+          <span class="service-price">$[Price]</span>
+        </div>
+        <div class="service-card reveal" style="transition-delay:180ms">
+          <div class="service-number">04</div>
+          <h3>[Service Name]</h3>
+          <p>[Short description of this service — to be provided at our meeting.]</p>
+          <span class="service-price">$[Price]</span>
+        </div>
+        <div class="service-card reveal" style="transition-delay:240ms">
+          <div class="service-number">05</div>
+          <h3>[Service Name]</h3>
+          <p>[Short description of this service — to be provided at our meeting.]</p>
+          <span class="service-price">$[Price]</span>
+        </div>
+        <div class="service-card reveal" style="transition-delay:300ms">
+          <div class="service-number">06</div>
+          <h3>[Service Name]</h3>
+          <p>[Short description of this service — to be provided at our meeting.]</p>
+          <span class="service-price">$[Price]</span>
+        </div>
+      </div>
+
+      <p class="services-note">Service menu and pricing to be confirmed. Walk-ins always welcome &mdash; no appointment needed.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESS ===================== -->
+  <section id="process" aria-label="How it works">
+    <div class="process-wrap">
+      <div class="process-header">
+        <span class="eyebrow eyebrow--white">No Guesswork</span>
+        <h2 class="h-display h-lg reveal" style="color:var(--white)">HOW IT<br />WORKS.</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <div class="process-step-num">01</div>
+          <h3>WALK IN OR BOOK ONLINE</h3>
+          <p>No commitment, no pressure. Drop in anytime during business hours or reserve your chair online in under 60 seconds. Either way, you are in the system and on your way.</p>
+          <i class="fa-solid fa-door-open process-step-icon"></i>
+        </div>
+        <div class="process-step reveal" style="transition-delay:80ms">
+          <div class="process-step-num">02</div>
+          <h3>TELL US YOUR STYLE</h3>
+          <p>Show a photo, describe what you want, or just say &ldquo;the usual.&rdquo; Our barbers listen before they cut. Every detail gets noted so your next visit is even smoother.</p>
+          <i class="fa-solid fa-comments process-step-icon"></i>
+        </div>
+        <div class="process-step reveal" style="transition-delay:160ms">
+          <div class="process-step-num">03</div>
+          <h3>WALK OUT SHARP</h3>
+          <p>Clean lineup. Hot towel finish. The kind of cut that holds up all week. Pay, tip however you like &mdash; cash, card, Apple Pay &mdash; and book your next visit before you leave.</p>
+          <i class="fa-solid fa-scissors process-step-icon"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" aria-label="About London Barber Company">
+    <div class="about-inner">
+      <div class="about-text">
+        <span class="eyebrow eyebrow--white">The Story</span>
+        <h2 class="h-display h-lg reveal" style="color:var(--white)">MORE THAN<br />A HAIRCUT.</h2>
+        <div class="divider"></div>
+        <p class="reveal" style="transition-delay:80ms">
+          [Your story here — tell us about how London Barber Company started, what drives the team, and what makes this shop different. We'll capture this at our meeting.]
+        </p>
+        <p class="reveal" style="transition-delay:140ms">
+          [A second paragraph about your philosophy, your community, or what customers can expect every time they walk through the door.]
+        </p>
+        <div class="about-stats">
+          <div class="stat-block reveal" style="transition-delay:180ms">
+            <div class="stat-number">[##]+</div>
+            <div class="stat-label">[Stat Label]</div>
+          </div>
+          <div class="stat-block reveal" style="transition-delay:210ms">
+            <div class="stat-number">[X.X]</div>
+            <div class="stat-label">[Stat Label]</div>
+          </div>
+          <div class="stat-block reveal" style="transition-delay:240ms">
+            <div class="stat-number">[##]+</div>
+            <div class="stat-label">[Stat Label]</div>
+          </div>
+          <div class="stat-block reveal" style="transition-delay:270ms">
+            <div class="stat-number">[##]+</div>
+            <div class="stat-label">[Stat Label]</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual reveal-r">
+        <div class="about-photo-wrap">
+          <!-- Replace with: <img src="shop-interior.jpg" alt="Inside London Barber Company" class="about-photo" /> -->
+          <div class="about-photo-placeholder">
+            <i class="fa-solid fa-scissors"></i>
+          </div>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-year">2014</div>
+          <div class="about-badge-sub">Est.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TEAM ===================== -->
+  <section id="team" aria-label="Meet the Team">
+    <div class="team-wrap">
+      <div class="team-header">
+        <span class="eyebrow">The Barbers</span>
+        <h2 class="h-display h-lg reveal" style="color:var(--white)">MEET THE<br />CREW.</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-photo-wrap">
+            <!-- Replace with barber headshot photo -->
+            <div class="team-photo-placeholder"><i class="fa-solid fa-scissors"></i></div>
+          </div>
+          <div class="team-info">
+            <h3>[Barber Name]</h3>
+            <span class="team-role">[Role / Title]</span>
+            <p class="team-bio">[Short bio — specialties, experience, or personality. We&rsquo;ll gather this at our meeting.]</p>
+          </div>
+        </div>
+
+        <div class="team-card reveal" style="transition-delay:80ms">
+          <div class="team-photo-wrap">
+            <!-- Replace with barber headshot photo -->
+            <div class="team-photo-placeholder"><i class="fa-solid fa-scissors"></i></div>
+          </div>
+          <div class="team-info">
+            <h3>[Barber Name]</h3>
+            <span class="team-role">[Role / Title]</span>
+            <p class="team-bio">[Short bio — specialties, experience, or personality. We&rsquo;ll gather this at our meeting.]</p>
+          </div>
+        </div>
+
+        <div class="team-card reveal" style="transition-delay:160ms">
+          <div class="team-photo-wrap">
+            <!-- Replace with barber headshot photo -->
+            <div class="team-photo-placeholder"><i class="fa-solid fa-scissors"></i></div>
+          </div>
+          <div class="team-info">
+            <h3>[Barber Name]</h3>
+            <span class="team-role">[Role / Title]</span>
+            <p class="team-bio">[Short bio — specialties, experience, or personality. We&rsquo;ll gather this at our meeting.]</p>
+          </div>
+        </div>
+
+        <div class="team-card reveal" style="transition-delay:240ms">
+          <div class="team-photo-wrap">
+            <!-- Replace with barber headshot photo -->
+            <div class="team-photo-placeholder"><i class="fa-solid fa-scissors"></i></div>
+          </div>
+          <div class="team-info">
+            <h3>[Barber Name]</h3>
+            <span class="team-role">[Role / Title]</span>
+            <p class="team-bio">[Short bio — specialties, experience, or personality. We&rsquo;ll gather this at our meeting.]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section id="testimonials" aria-label="Customer Reviews">
+    <div class="testimonials-wrap">
+      <div class="testimonials-header">
+        <span class="eyebrow eyebrow--white">What People Say</span>
+        <h2 class="h-display h-lg reveal" style="color:var(--white)">THE REVIEWS<br />SPEAK.</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="t-card reveal">
+          <span class="t-open-quote">&#8220;</span>
+          <p>[Customer review — we&rsquo;ll pull your best Yelp or Google reviews at our meeting.]</p>
+          <div class="t-author">
+            <div class="t-avatar">[A]</div>
+            <div>
+              <div class="t-name">[Reviewer Name] &mdash; Yelp</div>
+              <div class="t-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-card reveal" style="transition-delay:80ms">
+          <span class="t-open-quote">&#8220;</span>
+          <p>[Customer review — we&rsquo;ll pull your best Yelp or Google reviews at our meeting.]</p>
+          <div class="t-author">
+            <div class="t-avatar">[B]</div>
+            <div>
+              <div class="t-name">[Reviewer Name] &mdash; Google</div>
+              <div class="t-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-card reveal" style="transition-delay:160ms">
+          <span class="t-open-quote">&#8220;</span>
+          <p>[Customer review — we&rsquo;ll pull your best Yelp or Google reviews at our meeting.]</p>
+          <div class="t-author">
+            <div class="t-avatar">[C]</div>
+            <div>
+              <div class="t-name">[Reviewer Name] &mdash; Facebook</div>
+              <div class="t-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="testimonials-footer reveal">[X.X] Stars across [###] reviews on Yelp, Google &amp; Facebook</p>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERY ===================== -->
+  <section id="gallery" aria-label="Work Gallery">
+    <div class="gallery-wrap">
+      <div class="gallery-header">
+        <span class="eyebrow eyebrow--white">The Work</span>
+        <h2 class="h-display h-lg reveal" style="color:var(--white)">SHARP RESULTS.<br />EVERY CHAIR.</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Replace divs with: <img src="gallery-1.jpg" alt="..." loading="lazy" /> etc. -->
+        <div class="gallery-item reveal">
+          <div class="gallery-placeholder">
+            <i class="fa-solid fa-scissors"></i>
+            <span>Photo Coming Soon</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal" style="transition-delay:40ms">
+          <div class="gallery-placeholder"><i class="fa-solid fa-scissors"></i><span>Photo Coming Soon</span></div>
+        </div>
+        <div class="gallery-item reveal" style="transition-delay:80ms">
+          <div class="gallery-placeholder"><i class="fa-solid fa-scissors"></i><span>Photo Coming Soon</span></div>
+        </div>
+        <div class="gallery-item reveal" style="transition-delay:120ms">
+          <div class="gallery-placeholder"><i class="fa-solid fa-scissors"></i><span>Photo Coming Soon</span></div>
+        </div>
+        <div class="gallery-item reveal" style="transition-delay:160ms">
+          <div class="gallery-placeholder"><i class="fa-solid fa-scissors"></i><span>Photo Coming Soon</span></div>
+        </div>
+      </div>
+
+      <p class="gallery-footer">
+        Photos coming soon &mdash; follow us on
+        <a href="https://www.facebook.com/Londonbarbercompany/" target="_blank" rel="noopener"
+           style="color:rgba(255,255,255,0.4);text-decoration:underline">Facebook</a>
+        for the latest work.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== BOOK CTA ===================== -->
+  <section id="book-cta" aria-label="Book an appointment">
+    <div class="book-cta-inner">
+      <div class="book-cta-text reveal-l">
+        <span class="eyebrow">Ready?</span>
+        <h2 class="h-display h-lg">YOUR CHAIR<br />IS WAITING.</h2>
+        <p>Book in seconds online, or just walk through the door. No commitment. No excuses. Just a sharp cut waiting for you.</p>
+      </div>
+      <div class="book-cta-actions reveal-r">
+        <!-- SQUARE BOOKING URL — update href -->
+        <a href="https://www.londonbarbercompany.com/" target="_blank" rel="noopener" class="btn btn-cta-primary">
+          <i class="fa-regular fa-calendar-check"></i> Book Online Now
+        </a>
+        <a href="tel:5084616878" class="btn btn-cta-secondary">
+          <i class="fa-solid fa-phone"></i> (508) 461-6878
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" aria-label="Location and Hours">
+    <div class="contact-inner">
+      <div class="contact-col reveal">
+        <h3>Find Us</h3>
+        <div class="contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <a href="https://maps.google.com/?q=185+W+Main+St+Dudley+MA+01571" target="_blank" rel="noopener">
+            185 W Main St #3819<br />Dudley, MA 01571
+          </a>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <a href="tel:5084616878">(508) 461-6878</a>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-facebook"></i>
+          <a href="https://www.facebook.com/Londonbarbercompany/" target="_blank" rel="noopener">
+            London Barber Company
+          </a>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-instagram"></i>
+          <!-- INSTAGRAM_URL — replace href and handle below -->
+          <a href="#" target="_blank" rel="noopener">@londonbarbercompany</a>
+        </div>
+        <iframe
+          class="map-embed"
+          src="https://maps.google.com/maps?q=185+W+Main+St+Dudley+MA+01571&output=embed"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="London Barber Company on Google Maps"
+        ></iframe>
+      </div>
+
+      <div class="contact-col reveal" style="transition-delay:80ms">
+        <h3>Hours</h3>
+        <div id="day-mon" class="hours-row">
+          <span class="hours-day">Monday</span>
+          <span class="hours-closed">Closed</span>
+        </div>
+        <div id="day-tue" class="hours-row">
+          <span class="hours-day">Tuesday</span>
+          <span class="hours-time">9:00 AM &ndash; 6:00 PM</span>
+        </div>
+        <div id="day-wed" class="hours-row">
+          <span class="hours-day">Wednesday</span>
+          <span class="hours-time">9:00 AM &ndash; 6:00 PM</span>
+        </div>
+        <div id="day-thu" class="hours-row">
+          <span class="hours-day">Thursday</span>
+          <span class="hours-time">9:00 AM &ndash; 7:00 PM</span>
+        </div>
+        <div id="day-fri" class="hours-row">
+          <span class="hours-day">Friday</span>
+          <span class="hours-time">9:00 AM &ndash; 6:00 PM</span>
+        </div>
+        <div id="day-sat" class="hours-row">
+          <span class="hours-day">Saturday</span>
+          <span class="hours-time">8:00 AM &ndash; 3:00 PM</span>
+        </div>
+        <div id="day-sun" class="hours-row">
+          <span class="hours-day">Sunday</span>
+          <span class="hours-closed">Closed</span>
+        </div>
+      </div>
+
+      <div class="contact-col reveal" style="transition-delay:160ms">
+        <h3>Book Online</h3>
+        <div class="contact-book-box">
+          <p>Skip the wait. Reserve your chair through our online booking system &mdash; fast, simple, and takes less than a minute.</p>
+          <!-- SQUARE BOOKING URL — update href -->
+          <a href="https://www.londonbarbercompany.com/" target="_blank" rel="noopener" class="btn btn-red">
+            <i class="fa-regular fa-calendar"></i> Book Now
+          </a>
+          <div class="payment-row">
+            <span>Apple Pay</span>
+            <span>Google Pay</span>
+            <span>CashApp</span>
+            <span>Visa</span>
+            <span>Mastercard</span>
+            <span>Cash</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer id="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">London <em>Barber</em> Company</div>
+        <div class="footer-sub">Est. 2014 &mdash; Dudley, MA</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#services">Services</a>
+        <a href="#team">Team</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/Londonbarbercompany/" target="_blank" rel="noopener"
+           class="social-btn" aria-label="Facebook on Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <!-- INSTAGRAM_URL — replace href -->
+        <a href="#" target="_blank" rel="noopener"
+           class="social-btn" aria-label="London Barber Company on Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 London Barber Company &middot; 185 W Main St, Dudley, MA 01571 &middot; (508) 461-6878
+    </div>
+
+    <!-- ==================== -->
+    <!-- GOOGLE ANALYTICS     -->
+    <!-- Paste GA tag here    -->
+    <!-- ==================== -->
+
+    <!-- ==================== -->
+    <!-- TIDIO CHATBOT        -->
+    <!-- Paste Tidio embed script here -->
+    <!-- ==================== -->
+  </footer>
+
+  <script>
+    /* ---- NAV scroll state ---- */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+    if (window.scrollY > 60) nav.classList.add('scrolled');
+
+    /* ---- Hamburger ---- */
+    const hamburger = document.getElementById('hamburger');
+    const navDrawer  = document.getElementById('navDrawer');
+    function closeDrawer() {
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      navDrawer.classList.remove('open');
+      navDrawer.setAttribute('aria-hidden', 'true');
+    }
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
+      navDrawer.classList.toggle('open', open);
+      navDrawer.setAttribute('aria-hidden', !open);
+    });
+    document.addEventListener('click', e => { if (!nav.contains(e.target)) closeDrawer(); });
+
+    /* ---- Hero video: loop continuously ---- */
+    const vid = document.getElementById('heroVideo');
+    if (vid) { vid.play().catch(() => {}); }
+
+    /* ---- Intersection Observer: entrance animations ---- */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => io.observe(el));
+
+    /* ---- Highlight today in hours table ---- */
+    const days = ['sun','mon','tue','wed','thu','fri','sat'];
+    const todayRow = document.getElementById('day-' + days[new Date().getDay()]);
+    if (todayRow) todayRow.classList.add('today');
+  </script>
+
+</body>
+</html>
